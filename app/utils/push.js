@@ -54,6 +54,26 @@ export async function savePushSubscription(userId, subscription){
 	return subscription;
 }
 
+export async function removePushSubscription(userId, payload){
+	const { endpoint } = payload
+
+	if(typeof endpoint !== 'string' || endpoint.length === 0){
+		throw new Error('Push subscription endpoint is required');
+	}
+
+	const deleted = await PushSubscription.destroy({
+		where: {
+			UserId: userId,
+			endpoint
+		}
+	});
+
+	return {
+		endpoint,
+		deleted: deleted > 0
+	};
+}
+
 export async function sendPushToUser(userId, payload){
 	ensureVapidKeys();
 
