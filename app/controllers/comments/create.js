@@ -1,5 +1,7 @@
 import { COMMENTS_RELATIONS } from "#app/config/polymorphs.js";
 import Comment from "#app/models/comment.js";
+import User from "#app/models/user.js";
+import { sendPushToUser } from "#app/utils/push.js";
 
 export default async function createComment(request, response){
 	const { item, id } = request.params;
@@ -23,5 +25,18 @@ export default async function createComment(request, response){
 	}
 
 	const comment = await Comment.create({ idk, text, UserId: request.auth.id, [ relation.key ]: record.id });
+
+	if(item === 'post' && record.UserId && Number(record.UserId) !== Number(request.auth.id) ){ 
+		const commenter = await User.findByPk(request.auth.id);
+		await sendPushToUser(record.UserId, {
+			type: 'comment_created',
+			title: `Новый комментарий к посту: ${record.title}`,
+			body: `${commenter?.login}: ${text}`,
+			data: {
+				commentId: comment.id
+			}
+		});
+	}
+
 	response.json(comment);
 }
