@@ -1,0 +1,3 @@
+export const PUSH_VAPID_SUBJECT = process.env.APP_PUSH_VAPID_SUBJECT
+export const PUSH_VAPID_PUBLIC_KEY = process.env.APP_PUSH_VAPID_PUBLIC_KEY;
+export const PUSH_VAPID_PRIVATE_KEY = process.env.APP_PUSH_VAPID_PRIVATE_KEY;

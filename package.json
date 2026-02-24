@@ -22,7 +22,8 @@
     "nanoid": "^5.1.6",
     "sequelize": "^6.37.7",
     "sharp": "^0.34.5",
-    "sqlite3": "^5.1.7"
+    "sqlite3": "^5.1.7",
+    "web-push": "^3.6.7"
   },
   "imports": {
     "#app/*": {

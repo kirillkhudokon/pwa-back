@@ -22,6 +22,9 @@ import imagesRemove from "./controllers/images/remove.js";
 import commentsAll from "./controllers/comments/all.js";
 import createComment from "./controllers/comments/create.js";
 import commentsRemove from "./controllers/comments/remove.js";
+import pushPublicKey from "./controllers/push/publicKey.js";
+import pushSubscribe from "./controllers/push/subscribe.js";
+import pushUnsubscribe from "./controllers/push/unsubscribe.js";
 
 export default function registerRoutes(app){
 	const router = new Router(app);
@@ -49,4 +52,8 @@ export default function registerRoutes(app){
 	router.get('/comments/:item/:id', commentsAll);
 	router.post('/comments/:item/:id', createComment, [ auth ]);
 	router.delete('/comments/:id', commentsRemove, [ auth ]);
+
+	router.get('/push/public-key', pushPublicKey);
+	router.post('/push/subscribe', pushSubscribe, [ auth ]);
+	router.delete('/push/subscribe', pushUnsubscribe, [ auth ]);
 };
